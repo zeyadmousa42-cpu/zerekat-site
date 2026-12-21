@@ -185,6 +185,11 @@ section{padding-block:clamp(70px,9vw,130px)}
   .cell .lbl{font-size:9px;letter-spacing:.1em;left:8px;bottom:8px;padding:4px 7px}
   .cell .snd{font-size:9px!important;padding:5px 8px!important;left:8px!important;top:8px!important;letter-spacing:.06em}
   .cell.vid::after{display:none!important}
+  /* phone: keep each project to one neat row: two tiles, or one wide film */
+  .reel .row > .cell:nth-child(n+3){display:none}
+  .reel .row > .cell.l:first-child ~ .cell{display:none}
+  .reel .row > .cell:first-child:not(.l) + .cell.l{display:none}
+  .reel .row > .cell:first-child:not(.l) + .cell.l + .cell:not([hidden]){display:block}
 }
 .row:has(.cell:not([hidden])) {}
 .row:not(:has(.cell:not([hidden]))){display:none}
@@ -455,12 +460,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/ph-day3.mp4" data-cap="Power Horse — day 3 recap"><video src="m/ph-day3-prev.mp4" data-full="m/ph-day3.mp4" poster="m/ph-day3.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span></button>
           <button class="cell p" style="--ar:0.800" data-type="photo" data-src="m/ph-can.jpg" data-cap="Power Horse — the can"><img src="m/ph-can.jpg" srcset="m/sm/ph-can.jpg 600w, m/ph-can.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Festival-goer in a bright patterned top drinking a can of Power Horse" loading="lazy"><span class="lbl">The can</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ph-cup.jpg" data-cap="Power Horse — on the floor"><img src="m/ph-cup.jpg" srcset="m/sm/ph-cup.jpg 600w, m/ph-cup.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Woman in a silk headscarf and red sunglasses holding a Power Horse cup" loading="lazy"><span class="lbl">The cup</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ph-stage.jpg" data-cap="Power Horse — the stage"><img src="m/ph-stage.jpg" srcset="m/sm/ph-stage.jpg 600w, m/ph-stage.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="The GROUNDWORK stage packed with the crowd, Power Horse signage overhead" loading="lazy"><span class="lbl">GROUNDWORK</span></button>
-          <button class="cell p" style="--ar:0.800" data-type="photo" data-src="m/ph-helmet.jpg" data-cap="Power Horse — the fits"><img src="m/ph-helmet.jpg" srcset="m/sm/ph-helmet.jpg 600w, m/ph-helmet.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Man in a red suit and a stars-and-stripes helmet, smiling in motion blur" loading="lazy"><span class="lbl">The fits</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ph-booth.jpg" data-cap="Power Horse — behind the decks"><img src="m/ph-booth.jpg" srcset="m/sm/ph-booth.jpg 600w, m/ph-booth.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="DJ at the decks with the crowd dancing behind him in red light" loading="lazy"><span class="lbl">The booth</span></button>
-        </div>
       </div>
     </article>
 
@@ -476,12 +475,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-red-screen.jpg" data-cap="Shehab — red screen"><img src="m/sh-red-screen.jpg" srcset="m/sm/sh-red-screen.jpg 600w, m/sh-red-screen.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Shehab rapping in a camo cap and denim in front of a glowing red screen" loading="lazy"><span class="lbl">Red screen</span></button>
           <button class="cell p" style="--ar:1.501" data-type="photo" data-src="m/sh-look-out.jpg" data-cap="Shehab — the beam"><img src="m/sh-look-out.jpg" srcset="m/sm/sh-look-out.jpg 600w, m/sh-look-out.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Shehab looking out over the crowd as a beam of light cuts across the stage" loading="lazy"><span class="lbl">The beam</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-hand-up.jpg" data-cap="Shehab — hand up"><img src="m/sh-hand-up.jpg" srcset="m/sm/sh-hand-up.jpg 600w, m/sh-hand-up.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Shehab rapping with one hand raised into a beam of light" loading="lazy"><span class="lbl">Hand up</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-walk.jpg" data-cap="Shehab — the walk"><img src="m/sh-walk.jpg" srcset="m/sm/sh-walk.jpg 600w, m/sh-walk.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab striding across the stage in washed denim and black boots" loading="lazy"><span class="lbl">The walk</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-red-hands.jpg" data-cap="Shehab — red hands"><img src="m/sh-red-hands.jpg" srcset="m/sm/sh-red-hands.jpg 600w, m/sh-red-hands.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab rapping in front of a screen of red glass hands" loading="lazy"><span class="lbl">Red hands</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-orange-bar.jpg" data-cap="Shehab — orange glow"><img src="m/sh-orange-bar.jpg" srcset="m/sm/sh-orange-bar.jpg 600w, m/sh-orange-bar.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab on stage above a blurred orange light bar" loading="lazy"><span class="lbl">Orange glow</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-green-beam.jpg" data-cap="Shehab — green beam"><img src="m/sh-green-beam.jpg" srcset="m/sm/sh-green-beam.jpg 600w, m/sh-green-beam.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab in profile at the mic under a green beam" loading="lazy"><span class="lbl">Green beam</span></button>
         </div>
       </div>
     </article>
@@ -499,12 +492,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:1.501" data-type="photo" data-src="m/sl-column.jpg" data-cap="Saint Levant — the column"><img src="m/sl-column.jpg" srcset="m/sm/sl-column.jpg 600w, m/sl-column.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Saint Levant singing with one hand on a white column beside the stone arch" loading="lazy"><span class="lbl">The column</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-sax.jpg" data-cap="Saint Levant — the sax"><img src="m/sl-sax.jpg" srcset="m/sm/sl-sax.jpg 600w, m/sl-sax.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Saint Levant pointing at the crowd with a saxophone slung across his white suit" loading="lazy"><span class="lbl">The sax</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-band.jpg" data-cap="Saint Levant — with the band"><img src="m/sl-band.jpg" srcset="m/sm/sl-band.jpg 600w, m/sl-band.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant singing with his arms open beside the dinner table as his percussionist plays" loading="lazy"><span class="lbl">With the band</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-eyes-closed.jpg" data-cap="Saint Levant — eyes closed"><img src="m/sl-eyes-closed.jpg" srcset="m/sm/sl-eyes-closed.jpg 600w, m/sl-eyes-closed.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant singing with his eyes closed under warm orange light" loading="lazy"><span class="lbl">Eyes closed</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-roses.jpg" data-cap="Saint Levant — roses"><img src="m/sl-roses.jpg" srcset="m/sm/sl-roses.jpg 600w, m/sl-roses.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant crouching into the mic in front of a screen of roses and hearts" loading="lazy"><span class="lbl">Roses</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-smile.jpg" data-cap="Saint Levant — arms open"><img src="m/sl-smile.jpg" srcset="m/sm/sl-smile.jpg 600w, m/sl-smile.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant smiling with his arms open, mic in hand" loading="lazy"><span class="lbl">Arms open</span></button>
-        </div>
       </div>
     </article>
 
@@ -521,12 +508,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:1.501" data-type="photo" data-src="m/mp-arm-up.jpg" data-cap="Marwan Pablo — hands up"><img src="m/mp-arm-up.jpg" srcset="m/sm/mp-arm-up.jpg 600w, m/mp-arm-up.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Marwan Pablo with his arm raised to the blue lights, mic in hand" loading="lazy"><span class="lbl">Hands up</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-blue-profile.jpg" data-cap="Marwan Pablo — in blue"><img src="m/mp-blue-profile.jpg" srcset="m/sm/mp-blue-profile.jpg 600w, m/mp-blue-profile.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Marwan Pablo in profile in silver sunglasses, mic up, under blue light" loading="lazy"><span class="lbl">In blue</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-spotlight.jpg" data-cap="Marwan Pablo — the spotlight"><img src="m/mp-spotlight.jpg" srcset="m/sm/mp-spotlight.jpg 600w, m/mp-spotlight.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Marwan Pablo rapping in silhouette under a single white spotlight" loading="lazy"><span class="lbl">The spotlight</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-point.jpg" data-cap="Marwan Pablo — to the crowd"><img src="m/mp-point.jpg" srcset="m/sm/mp-point.jpg 600w, m/mp-point.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Marwan Pablo pointing out at the crowd in a black denim jacket" loading="lazy"><span class="lbl">To the crowd</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-smoke.jpg" data-cap="Marwan Pablo — in the smoke"><img src="m/mp-smoke.jpg" srcset="m/sm/mp-smoke.jpg 600w, m/mp-smoke.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Marwan Pablo reaching out through smoke beside a bright light panel" loading="lazy"><span class="lbl">In the smoke</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-red-haze.jpg" data-cap="Marwan Pablo — red haze"><img src="m/mp-red-haze.jpg" srcset="m/sm/mp-red-haze.jpg 600w, m/mp-red-haze.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Marwan Pablo walking through red haze, mic at his side" loading="lazy"><span class="lbl">Red haze</span></button>
-        </div>
       </div>
     </article>
 
@@ -542,12 +523,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-mission-s-front.jpg" data-cap="Icons of Porsche — Mission S concept"><img src="m/iop-mission-s-front.jpg" srcset="m/sm/iop-mission-s-front.jpg 600w, m/iop-mission-s-front.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Porsche Mission S concept on its turntable, the Icons of Porsche screens behind" loading="lazy"><span class="lbl">Mission S</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-917-martini.jpg" data-cap="Icons of Porsche — the 917 in Martini colours"><img src="m/iop-917-martini.jpg" srcset="m/sm/iop-917-martini.jpg 600w, m/iop-917-martini.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Porsche 917 in Martini Racing livery, number 22, lit by the low sun" loading="lazy"><span class="lbl">917</span></button>
           <button class="cell p" style="--ar:1.501" data-type="photo" data-src="m/iop-911-livery.jpg" data-cap="Icons of Porsche — the 911 race car"><img src="m/iop-911-livery.jpg" srcset="m/sm/iop-911-livery.jpg 600w, m/iop-911-livery.jpg 1600w" sizes="(max-width:600px) 92vw, 30vw" alt="Porsche 911 race car in red, white and grey livery beside the Icons of Porsche tower at sunset" loading="lazy"><span class="lbl">Race 911</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:1.501" data-type="photo" data-src="m/iop-speedster.jpg" data-cap="Icons of Porsche — 911 Speedster"><img src="m/iop-speedster.jpg" srcset="m/sm/iop-speedster.jpg 600w, m/iop-speedster.jpg 1600w" sizes="(max-width:600px) 92vw, 30vw" alt="Red Porsche 911 Speedster on a red rug as the crowd gathers at sunset" loading="lazy"><span class="lbl">Speedster</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-356-plate.jpg" data-cap="Icons of Porsche — Dubai Classic plates"><img src="m/iop-356-plate.jpg" srcset="m/sm/iop-356-plate.jpg 600w, m/iop-356-plate.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Green classic Porsche with a Dubai Classic number plate" loading="lazy"><span class="lbl">Classic</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-wheel.jpg" data-cap="Icons of Porsche — details"><img src="m/iop-wheel.jpg" srcset="m/sm/iop-wheel.jpg 600w, m/iop-wheel.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Black Porsche centre-lock wheel with a yellow brake caliper" loading="lazy"><span class="lbl">Details</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-crest-green.jpg" data-cap="Icons of Porsche — the crest"><img src="m/iop-crest-green.jpg" srcset="m/sm/iop-crest-green.jpg 600w, m/iop-crest-green.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Porsche crest on an olive green bonnet" loading="lazy"><span class="lbl">Crest</span></button>
         </div>
       </div>
     </article>
@@ -581,11 +556,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-02.jpg" data-cap="LEGE-CY — close-up"><img src="m/legecy-02.jpg" srcset="m/sm/legecy-02.jpg 600w, m/legecy-02.jpg 1200w" sizes="(max-width:600px) 45vw, 22vw" alt="LEGE-CY close up at the mic stand in a blue bomber" loading="lazy"><span class="lbl">Close-up</span></button>
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-07.jpg" data-cap="LEGE-CY — the set"><img src="m/legecy-07.jpg" srcset="m/sm/legecy-07.jpg 600w, m/legecy-07.jpg 1200w" sizes="(max-width:600px) 45vw, 22vw" alt="LEGE-CY seated on a stage monitor between neon light tubes" loading="lazy"><span class="lbl">The set</span></button>
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-04.jpg" data-cap="LEGE-CY — black &amp; white"><img src="m/legecy-04.jpg" srcset="m/sm/legecy-04.jpg 600w, m/legecy-04.jpg 1200w" sizes="(max-width:600px) 92vw, 22vw" alt="LEGE-CY kneeling on a stage monitor with eyes closed, black and white" loading="lazy"><span class="lbl">Black &amp; white</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-05.jpg" data-cap="LEGE-CY — to the crowd"><img src="m/legecy-05.jpg" srcset="m/sm/legecy-05.jpg 600w, m/legecy-05.jpg 1200w" sizes="(max-width:600px) 45vw, 31vw" alt="LEGE-CY reaching out to the crowd under purple and blue light" loading="lazy"><span class="lbl">To the crowd</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-03.jpg" data-cap="LEGE-CY — mid-verse"><img src="m/legecy-03.jpg" srcset="m/sm/legecy-03.jpg 600w, m/legecy-03.jpg 1200w" sizes="(max-width:600px) 45vw, 31vw" alt="LEGE-CY looking up mid-verse with one arm across his chest" loading="lazy"><span class="lbl">Mid-verse</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-06.jpg" data-cap="LEGE-CY — in-ear"><img src="m/legecy-06.jpg" srcset="m/sm/legecy-06.jpg 600w, m/legecy-06.jpg 1200w" sizes="(max-width:600px) 92vw, 31vw" alt="LEGE-CY adjusting his in-ear monitor in front of a red and blue pixel screen" loading="lazy"><span class="lbl">In-ear</span></button>
         </div>
       </div>
     </article>
@@ -621,12 +591,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-classic-front.jpg" data-cap="Ferrari — classic racer"><img src="m/ferrari-classic-front.jpg" srcset="m/sm/ferrari-classic-front.jpg 600w, m/ferrari-classic-front.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="White classic Ferrari racer with blue stripes and the number 75" loading="lazy"><span class="lbl">Classic</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-f1-car.jpg" data-cap="Ferrari — Formula 1 car"><img src="m/ferrari-f1-car.jpg" srcset="m/sm/ferrari-f1-car.jpg 600w, m/ferrari-f1-car.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Ferrari Formula 1 car behind red ropes in the showroom" loading="lazy"><span class="lbl">F1</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-wheel.jpg" data-cap="Ferrari — details"><img src="m/ferrari-wheel.jpg" srcset="m/sm/ferrari-wheel.jpg 600w, m/ferrari-wheel.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Ferrari wheel with a yellow brake caliper" loading="lazy"><span class="lbl">Details</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-classic-wheel.jpg" data-cap="Ferrari — details"><img src="m/ferrari-classic-wheel.jpg" srcset="m/sm/ferrari-classic-wheel.jpg 600w, m/ferrari-classic-wheel.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Wooden steering wheel with the yellow Ferrari badge and red leather seat" loading="lazy"><span class="lbl">Details</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-engine.jpg" data-cap="Ferrari — 812 GTS engine"><img src="m/ferrari-engine.jpg" srcset="m/sm/ferrari-engine.jpg 600w, m/ferrari-engine.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Ferrari 812 GTS V12 engine on display" loading="lazy"><span class="lbl">Engine</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/ferrari-white-front.jpg" data-cap="Ferrari — Tailor Made"><img src="m/ferrari-white-front.jpg" srcset="m/sm/ferrari-white-front.jpg 600w, m/ferrari-white-front.jpg 1066w" sizes="(max-width:600px) 45vw, 25vw" alt="White Ferrari in front of a wall of leather colour swatches" loading="lazy"><span class="lbl">Tailor Made</span></button>
-        </div>
       </div>
     </article>
 
@@ -643,11 +607,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell vid l" style="--ar:1.499" data-type="vid" data-src="m/ghana-saif.mp4" data-cap="Ghana campaign film — Saif &amp; Amro"><video src="m/ghana-saif-prev.mp4" data-full="m/ghana-saif.mp4" poster="m/ghana-saif.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Campaign film · Saif &amp; Amro</span></button>
           <button class="cell vid l" style="--ar:1.499" data-type="vid" data-src="m/ghana-film3.mp4" data-cap="Ghana campaign film — 1 Billion Acts of Kindness"><video src="m/ghana-film3-prev.mp4" data-full="m/ghana-film3.mp4" poster="m/ghana-film3.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Campaign film · 03</span></button>
         </div>
-        <div class="row">
-          <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/kindness-full.mp4" data-cap="MrBeast — campaign edit"><video src="m/kindness-full-prev.mp4" data-full="m/kindness-full.mp4" poster="m/kindness-edit.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Campaign edit</span></button>
-          <button class="cell vid l" style="--ar:1.499" data-type="vid" data-src="m/ghana-bts-full.mp4" data-cap="MrBeast — Ghana BTS"><video src="m/ghana-bts-full-prev.mp4" data-full="m/ghana-bts-full.mp4" poster="m/ghana-bts.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Ghana BTS film</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/ghana-mural.jpg" data-cap="Ghana — on location"><img src="m/ghana-mural.jpg" srcset="m/sm/ghana-mural.jpg 600w, m/ghana-mural.jpg 1200w" sizes="(max-width:600px) 45vw, 23vw" alt="Crowd in front of a colourful mural in Ghana" loading="lazy" style="object-position:50% 40%"><span class="lbl">On location</span></button>
-        </div>
       </div>
     </article>
 
@@ -662,9 +621,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <div class="row">
           <button class="cell vid l" style="--ar:1.778" data-type="vid" data-src="m/iniesta-film.mp4" data-cap="Andrés Iniesta × Gulf United — film"><video src="m/iniesta-film-prev.mp4" data-full="m/iniesta-film.mp4" poster="m/iniesta-film.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Interview film</span></button>
           <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/iniesta-bts.mp4" data-cap="On the pitch — BTS"><video src="m/iniesta-bts-prev.mp4" data-full="m/iniesta-bts.mp4" poster="m/iniesta-bts.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">BTS reel</span></button>
-        </div>
-        <div class="row">
-          <button class="cell l" style="--ar:1.778" data-type="photo" data-src="m/stadium.jpg" data-cap="Pitch-side"><img src="m/stadium.jpg" srcset="m/sm/stadium.jpg 600w, m/stadium.jpg 1600w" sizes="(max-width:600px) 92vw, 92vw" alt="Stadium stand seen through a blurred foreground" loading="lazy"><span class="lbl">Pitch-side</span></button>
         </div>
       </div>
     </article>
@@ -683,11 +639,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-04.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-04.jpg" srcset="m/sm/favela-04.jpg 600w, m/favela-04.jpg 1067w" sizes="(max-width:600px) 45vw, 24vw" alt="Guest in a striped football crop top holding a Predator boot to her ear like a phone" loading="lazy"><span class="lbl">Predator launch</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-06.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-06.jpg" srcset="m/sm/favela-06.jpg 600w, m/favela-06.jpg 1067w" sizes="(max-width:600px) 45vw, 24vw" alt="Guest in sunglasses holding two Predator boots either side of his head" loading="lazy"><span class="lbl">Predator launch</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-02.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-02.jpg" srcset="m/sm/favela-02.jpg 600w, m/favela-02.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Guest in a green adidas shirt showing the Predator sole" loading="lazy"><span class="lbl">Predator launch</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-05.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-05.jpg" srcset="m/sm/favela-05.jpg 600w, m/favela-05.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Guest in a Dè Favela shirt and knitted hood holding two Predator boots" loading="lazy"><span class="lbl">Predator launch</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-03.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-03.jpg" srcset="m/sm/favela-03.jpg 600w, m/favela-03.jpg 1067w" sizes="(max-width:600px) 92vw, 31vw" alt="Guest in a denim jacket holding a red Predator boot to her cheek" loading="lazy"><span class="lbl">Predator launch</span></button>
-        </div>
       </div>
     </article>
 
@@ -701,14 +652,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       <div class="reel">
         <div class="row">
           <button class="cell vid l" style="--ar:1.776" data-type="vid" data-src="m/night-shoot-full.mp4" data-cap="Porsche — After Dark film"><video src="m/night-shoot-full-prev.mp4" data-full="m/night-shoot-full.mp4" poster="m/night-shoot.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">After Dark film</span></button>
-        </div>
-        <div class="row">
-          <button class="cell l" style="--ar:1.499" data-type="photo" data-src="m/porsche-night.jpg" data-cap="Porsche — on location"><img src="m/porsche-night.jpg" srcset="m/sm/porsche-night.jpg 600w, m/porsche-night.jpg 1200w" sizes="(max-width:600px) 92vw, 64vw" alt="Three women standing by a yellow Porsche at night" loading="lazy"><span class="lbl">On location</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-woman.jpg" data-cap="Porsche — night"><img src="m/porsche-woman.jpg" srcset="m/sm/porsche-woman.jpg 600w, m/porsche-woman.jpg 1066w" sizes="(max-width:600px) 45vw, 29vw" alt="Woman leaning on a Porsche at night" loading="lazy"><span class="lbl">Night</span></button>
-        </div>
-        <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-trio.jpg" data-cap="Porsche — inside"><img src="m/porsche-trio.jpg" srcset="m/sm/porsche-trio.jpg 600w, m/porsche-trio.jpg 1066w" sizes="(max-width:600px) 45vw, 46vw" alt="Three women in fur coats in the back of a yellow Porsche, one lowering her sunglasses" loading="lazy"><span class="lbl">Inside</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-wave.jpg" data-cap="Porsche — inside"><img src="m/porsche-wave.jpg" srcset="m/sm/porsche-wave.jpg 600w, m/porsche-wave.jpg 1066w" sizes="(max-width:600px) 92vw, 46vw" alt="Woman in a fur coat waving through the window of a yellow Porsche" loading="lazy"><span class="lbl">Inside</span></button>
         </div>
       </div>
     </article>
@@ -777,17 +722,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-03.jpg" data-cap="Sole DXB — DJ set"><img src="m/sole-03.jpg" srcset="m/sm/sole-03.jpg 600w, m/sole-03.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="DJ in a green beanie and headphones playing in front of a black and white illustrated backdrop" loading="lazy"><span class="lbl">DJ set</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-01.jpg" data-cap="Sole DXB — style"><img src="m/sole-01.jpg" srcset="m/sm/sole-01.jpg 600w, m/sole-01.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Two men in sunglasses, one in raw denim and one in a red racing jacket, in front of lit scaffolding" loading="lazy"><span class="lbl">Style</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-04.jpg" data-cap="Sole DXB — style"><img src="m/sole-04.jpg" srcset="m/sm/sole-04.jpg 600w, m/sole-04.jpg 1067w" sizes="(max-width:600px) 45vw, 22vw" alt="Man in a raw denim jacket with a leather collar standing among the festival stalls" loading="lazy"><span class="lbl">Style</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-02.jpg" data-cap="Sole DXB — style"><img src="m/sole-02.jpg" srcset="m/sm/sole-02.jpg 600w, m/sole-02.jpg 1067w" sizes="(max-width:600px) 45vw, 22vw" alt="Two women posing under the orange Boxout.fm sign, one in polka dots and one in a Puma King jersey" loading="lazy"><span class="lbl">Style</span></button>
-          <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/sole-film-full.mp4" data-cap="Sole DXB — Street Culture film"><video src="m/sole-film-full-prev.mp4" data-full="m/sole-film-full.mp4" poster="m/sole-film-loop.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Street Culture film</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-05.jpg" data-cap="Sole DXB — style"><img src="m/sole-05.jpg" srcset="m/sm/sole-05.jpg 600w, m/sole-05.jpg 1067w" sizes="(max-width:600px) 45vw, 22vw" alt="Woman in a blue crochet face mask and leather jacket beside a man in olive with the Dubai skyline behind" loading="lazy"><span class="lbl">Style</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-08.jpg" data-cap="Sole DXB — the crowd"><img src="m/sole-08.jpg" srcset="m/sm/sole-08.jpg 600w, m/sole-08.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Man in a white vest grinning and pointing at his eye in the red-lit crowd" loading="lazy"><span class="lbl">The crowd</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-06.jpg" data-cap="Sole DXB — style"><img src="m/sole-06.jpg" srcset="m/sm/sole-06.jpg 600w, m/sole-06.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Two women in black leather and pleats, one in a knitted pointed hat" loading="lazy"><span class="lbl">Style</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-07.jpg" data-cap="Sole DXB — style"><img src="m/sole-07.jpg" srcset="m/sm/sole-07.jpg 600w, m/sole-07.jpg 1067w" sizes="(max-width:600px) 92vw, 31vw" alt="Two friends in lace, mesh and tattoos smiling at the camera at night" loading="lazy"><span class="lbl">Style</span></button>
-        </div>
       </div>
     </article>
 
@@ -805,16 +739,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell l" style="--ar:1.499" data-type="photo" data-src="m/bie-studio.jpg" data-cap="Born in Exile — behind the scenes"><img src="m/bie-studio.jpg" srcset="m/sm/bie-studio.jpg 600w, m/bie-studio.jpg 1200w" sizes="(max-width:600px) 92vw, 39vw" alt="The crew, rails and model in the white studio" loading="lazy"><span class="lbl">Behind the scenes</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bie-pink.jpg" data-cap="Born in Exile — barbed-wire denim"><img src="m/bie-pink.jpg" srcset="m/sm/bie-pink.jpg 600w, m/bie-pink.jpg 1067w" sizes="(max-width:600px) 45vw, 18vw" alt="Model in a pink top and barbed-wire print jeans" loading="lazy"><span class="lbl">Lookbook</span></button>
         </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-hood.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-hood.jpg" srcset="m/sm/dfw-hood.jpg 600w, m/dfw-hood.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a red Born in Exile scarf worn as a hood" loading="lazy"><span class="lbl">DFW backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-sequin.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-sequin.jpg" srcset="m/sm/dfw-sequin.jpg 600w, m/dfw-sequin.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a bronze sequin top having final touches backstage" loading="lazy"><span class="lbl">DFW backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-blazer.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-blazer.jpg" srcset="m/sm/dfw-blazer.jpg 600w, m/dfw-blazer.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a sparkling black blazer and barbed-wire necklace" loading="lazy"><span class="lbl">DFW backstage</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-white.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-white.jpg" srcset="m/sm/dfw-white.jpg 600w, m/dfw-white.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a draped white dress looking over her shoulder" loading="lazy"><span class="lbl">DFW backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-suit.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-suit.jpg" srcset="m/sm/dfw-suit.jpg 600w, m/dfw-suit.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in an open black tuxedo jacket and barbed-wire chain" loading="lazy"><span class="lbl">DFW backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-varsity.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-varsity.jpg" srcset="m/sm/dfw-varsity.jpg 600w, m/dfw-varsity.jpg 1067w" sizes="(max-width:600px) 92vw, 31vw" alt="Model in a navy and white varsity jacket with Arabic script" loading="lazy"><span class="lbl">DFW backstage</span></button>
-        </div>
       </div>
     </article>
 
@@ -830,11 +754,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-hug.jpg" data-cap="Tabasco × Chef Halawa — guests"><img src="m/tabasco-hug.jpg" srcset="m/sm/tabasco-hug.jpg 600w, m/tabasco-hug.jpg 1067w" sizes="(max-width:600px) 45vw, 29vw" alt="Guest in crushed velvet hugging a giant Tabasco bottle next to a neon sign" loading="lazy"><span class="lbl">Guests</span></button>
           <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/tabasco-full.mp4" data-cap="Tabasco × Chef Halawa — event film"><video src="m/tabasco-full-prev.mp4" data-full="m/tabasco-full.mp4" poster="m/tabasco-loop.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Event film</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-chef.jpg" data-cap="Tabasco × Chef Halawa — the chef"><img src="m/tabasco-chef.jpg" srcset="m/sm/tabasco-chef.jpg 600w, m/tabasco-chef.jpg 1067w" sizes="(max-width:600px) 45vw, 29vw" alt="Chef Halawa in his whites serving pastries with tongs in the kitchen" loading="lazy"><span class="lbl">The chef</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-bottles.jpg" data-cap="Tabasco × Chef Halawa — the range"><img src="m/tabasco-bottles.jpg" srcset="m/sm/tabasco-bottles.jpg 600w, m/tabasco-bottles.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Tabasco Sriracha, Sweet Chili, Salsa Picante and Pepper Sauce bottles on a white plinth" loading="lazy"><span class="lbl">The range</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-drip.jpg" data-cap="Tabasco × Chef Halawa — drip society"><img src="m/tabasco-drip.jpg" srcset="m/sm/tabasco-drip.jpg 600w, m/tabasco-drip.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Chef Halawa smiling behind two loaded platters under the red Drip Society neon" loading="lazy"><span class="lbl">Drip Society</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-denim.jpg" data-cap="Tabasco × Chef Halawa — guests"><img src="m/tabasco-denim.jpg" srcset="m/sm/tabasco-denim.jpg 600w, m/tabasco-denim.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Guest in a denim set laughing beside a giant Tabasco bottle and the Tabasco logo" loading="lazy"><span class="lbl">Guests</span></button>
         </div>
       </div>
     </article>
@@ -852,12 +771,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-06.jpg" data-cap="Emergency Room — backstage"><img src="m/er-06.jpg" srcset="m/sm/er-06.jpg 600w, m/er-06.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Blonde model in a lace fringe dress during hair and styling" loading="lazy"><span class="lbl">Backstage</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-04.jpg" data-cap="Emergency Room — look"><img src="m/er-04.jpg" srcset="m/sm/er-04.jpg 600w, m/er-04.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in an embroidered dress with a silk headscarf" loading="lazy"><span class="lbl">Look</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-03.jpg" data-cap="Emergency Room — detail"><img src="m/er-03.jpg" srcset="m/sm/er-03.jpg 600w, m/er-03.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Lace socks and Timberland boots under a lace hem" loading="lazy"><span class="lbl">Detail</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-11.jpg" data-cap="Emergency Room — backstage"><img src="m/er-11.jpg" srcset="m/sm/er-11.jpg 600w, m/er-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a tasselled patchwork jacket beside the line-up board" loading="lazy"><span class="lbl">Backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-08.jpg" data-cap="Emergency Room — look"><img src="m/er-08.jpg" srcset="m/sm/er-08.jpg 600w, m/er-08.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a grey printed dress with a bright silk scarf" loading="lazy"><span class="lbl">Look</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-12.jpg" data-cap="Emergency Room — final bow"><img src="m/er-12.jpg" srcset="m/sm/er-12.jpg 600w, m/er-12.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="The designer hugging the team after the show" loading="lazy"><span class="lbl">Final bow</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-07.jpg" data-cap="Emergency Room — look"><img src="m/er-07.jpg" srcset="m/sm/er-07.jpg 600w, m/er-07.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a black turtleneck, pearl collar and zigzag trousers" loading="lazy"><span class="lbl">Look</span></button>
         </div>
       </div>
     </article>
@@ -891,10 +804,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dj-hi.jpg" data-cap="DJ set"><img src="m/dj-hi.jpg" srcset="m/sm/dj-hi.jpg 600w, m/dj-hi.jpg 1067w" sizes="(max-width:600px) 45vw, 32vw" alt="DJ in a keffiyeh under red light and a neon skull" loading="lazy"><span class="lbl">DJ set</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bodega-dj.jpg" data-cap="Bodega — DJ set"><img src="m/bodega-dj.jpg" srcset="m/sm/bodega-dj.jpg 600w, m/bodega-dj.jpg 1067w" sizes="(max-width:600px) 45vw, 32vw" alt="DJ in a white corset with headphones, blowing a kiss under the Bodega neon sign" loading="lazy"><span class="lbl">DJ set</span></button>
         </div>
-        <div class="row">
-          <button class="cell l" style="--ar:1.499" data-type="photo" data-src="m/crowd.jpg" data-cap="The crowd"><img src="m/crowd.jpg" srcset="m/sm/crowd.jpg 600w, m/crowd.jpg 1200w" sizes="(max-width:600px) 92vw, 64vw" alt="Packed crowd seen from above" loading="lazy"><span class="lbl">The crowd</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bodega-booth.jpg" data-cap="Bodega — the booth"><img src="m/bodega-booth.jpg" srcset="m/sm/bodega-booth.jpg 600w, m/bodega-booth.jpg 1067w" sizes="(max-width:600px) 45vw, 29vw" alt="Two DJs behind the decks at Bodega with the crowd dancing in front" loading="lazy"><span class="lbl">The booth</span></button>
-        </div>
       </div>
     </article>
 
@@ -911,11 +820,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-09.jpg" data-cap="Studio shoot"><img src="m/studio-09.jpg" srcset="m/sm/studio-09.jpg 600w, m/studio-09.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model lying among white pillows holding red heels" loading="lazy"><span class="lbl">Studio shoot</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-07.jpg" data-cap="Studio shoot"><img src="m/studio-07.jpg" srcset="m/sm/studio-07.jpg 600w, m/studio-07.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in black lace and sunglasses with arms crossed" loading="lazy"><span class="lbl">Studio shoot</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-11.jpg" data-cap="Studio shoot"><img src="m/studio-11.jpg" srcset="m/sm/studio-11.jpg 600w, m/studio-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in sunglasses and a gold chain sitting in white bedding" loading="lazy"><span class="lbl">Studio shoot</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-02.jpg" data-cap="Studio shoot"><img src="m/studio-02.jpg" srcset="m/sm/studio-02.jpg 600w, m/studio-02.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a leather jacket holding a gold heel to her ear" loading="lazy"><span class="lbl">Studio shoot</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-05.jpg" data-cap="Studio shoot"><img src="m/studio-05.jpg" srcset="m/sm/studio-05.jpg 600w, m/studio-05.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model wrapped in white sheets, shot from above" loading="lazy"><span class="lbl">Studio shoot</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-06.jpg" data-cap="Studio shoot"><img src="m/studio-06.jpg" srcset="m/sm/studio-06.jpg 600w, m/studio-06.jpg 1067w" sizes="(max-width:600px) 92vw, 31vw" alt="Model on a white bed beside a studio ladder" loading="lazy"><span class="lbl">Studio shoot</span></button>
         </div>
       </div>
     </article>
@@ -950,11 +854,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
           <button class="cell p" style="--ar:0.666" data-type="photo" data-src="m/editorial-white.jpg" data-cap="Studio editorial"><img src="m/editorial-white.jpg" alt="Woman lying on white sheets holding heels" loading="lazy"><span class="lbl">Studio</span></button>
           <button class="cell l" style="--ar:1.498" data-type="photo" data-src="m/portrait-palms.jpg" data-cap="Portrait"><img src="m/portrait-palms.jpg" srcset="m/sm/portrait-palms.jpg 600w, m/portrait-palms.jpg 1200w" sizes="(max-width:600px) 92vw, 49vw" alt="Man in sunglasses among palm leaves" loading="lazy"><span class="lbl">Portrait</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/suit-sneakers.jpg" data-cap="Editorial — suit &amp; sneakers"><img src="m/suit-sneakers.jpg" alt="Man in a suit and hat holding sneakers against red wallpaper" loading="lazy"><span class="lbl">Lookbook</span></button>
-        </div>
-        <div class="row">
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dancers.jpg" data-cap="Live event"><img src="m/dancers.jpg" srcset="m/sm/dancers.jpg 600w, m/dancers.jpg 1067w" sizes="(max-width:600px) 45vw, 29vw" alt="Two people dancing behind the DJ booth" loading="lazy" style="object-position:50% 35%"><span class="lbl">Live event</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dance-floor.jpg" data-cap="Dance floor"><img src="m/dance-floor.jpg" srcset="m/sm/dance-floor.jpg 600w, m/dance-floor.jpg 800w" sizes="(max-width:600px) 45vw, 30vw" alt="Couple dancing on a crowded floor" loading="lazy" style="object-position:50% 30%"><span class="lbl">Dance floor</span></button>
-          <button class="cell p" style="--ar:0.749" data-type="photo" data-src="m/love-yourself.jpg" data-cap="Event"><img src="m/love-yourself.jpg" alt="Crowd at an outdoor event with a Love Yourself sign" loading="lazy" style="object-position:50% 30%"><span class="lbl">Event</span></button>
         </div>
       </div>
     </article>
