@@ -345,6 +345,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .phead>span.mono::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:1px;animation:recBlink 1.3s steps(1) infinite}
 @keyframes recBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.phead>span.mono::before{animation:none}}
+
+/* "there is more" cue */
+.plink{display:inline-flex;align-items:center;gap:.55em;padding:10px 16px;border:1px solid currentColor;border-radius:999px;line-height:1;transition:background .25s,color .25s}
+.plink:hover{text-decoration:none;background:var(--amber);border-color:var(--amber);color:#0b0b0d}
+.plink .pdot{width:.62em;height:.62em;border-radius:50%;background:currentColor;animation:blink 1.2s steps(1) infinite}
+.plink .pmore{font-weight:700;animation:flick 3.2s infinite}
+.plink .parr{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes flick{0%,84%,100%{opacity:1}86%{opacity:.2}88%{opacity:1}90%{opacity:.35}92%{opacity:1}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.cell .moretag{cursor:pointer;position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;background:rgba(8,8,10,.52);text-decoration:none}
+.cell .moretag b{font-family:var(--display);font-size:clamp(38px,4.4vw,64px);line-height:1;animation:flick 3.2s infinite}
+.cell .moretag span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.cell .moretag{display:none}}
+@media (prefers-reduced-motion:reduce){.plink .pdot,.plink .pmore,.plink .parr,.cell .moretag b{animation:none}}
 </style>
 <style>html,body{margin:0}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HSPQ6ZV4N5"></script>
@@ -446,93 +460,93 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </div>
 
-    <article class="project">
+    <article class="project" data-more="22">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>SAINT LEVANT</h3>
         <p><strong class="who">Palestinian singer-songwriter, born in Jerusalem and raised in Gaza.</strong>Saint Levant live: the white suit, the saxophone and a stage set as a dinner table under a stone arch of music notes.</p>
-        <a class="plink mono" href="work/saint-levant/">See the project →</a>
+        <a class="plink mono" href="work/saint-levant/"><span class="pdot"></span>See the project <b class="pmore">+22</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-sax.jpg" data-cap="Saint Levant — the sax"><img src="m/sl-sax.jpg" srcset="m/sm/sl-sax.jpg 600w, m/sl-sax.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Saint Levant pointing at the crowd with a saxophone slung across his white suit" loading="lazy"><span class="lbl">The sax</span></button>
           <button class="cell l" style="--ar:1.501" data-type="photo" data-src="m/sl-column.jpg" data-cap="Saint Levant — the column"><img src="m/sl-column.jpg" srcset="m/sm/sl-column.jpg 600w, m/sl-column.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Saint Levant singing with one hand on a white column beside the stone arch" loading="lazy"><span class="lbl">The column</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-roses.jpg" data-cap="Saint Levant — roses"><img src="m/sl-roses.jpg" srcset="m/sm/sl-roses.jpg 600w, m/sl-roses.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant crouching into the mic in front of a screen of roses and hearts" loading="lazy"><span class="lbl">Roses</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sl-roses.jpg" data-cap="Saint Levant — roses"><img src="m/sl-roses.jpg" srcset="m/sm/sl-roses.jpg 600w, m/sl-roses.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Saint Levant crouching into the mic in front of a screen of roses and hearts" loading="lazy"><span class="lbl">Roses</span><span class="moretag" data-href="work/saint-levant/" role="link" tabindex="0" aria-label="See 22 more in the project"><b>+22</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="11">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>MARWAN PABLO</h3>
         <p><strong class="who">Egyptian rapper from Alexandria and one of the pioneers of Arabic trap.</strong>Marwan Pablo live: the black denim and silver shades, in silhouette through the smoke and under blue, red and orange light.</p>
-        <a class="plink mono" href="work/marwan-pablo/">See the project →</a>
+        <a class="plink mono" href="work/marwan-pablo/"><span class="pdot"></span>See the project <b class="pmore">+11</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-orange.jpg" data-cap="Marwan Pablo — in orange"><img src="m/mp-orange.jpg" srcset="m/sm/mp-orange.jpg 600w, m/mp-orange.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Marwan Pablo in silhouette with a mic, lit orange beside a white light panel" loading="lazy"><span class="lbl">In orange</span></button>
           <button class="cell l" style="--ar:1.501" data-type="photo" data-src="m/mp-arm-up.jpg" data-cap="Marwan Pablo — hands up"><img src="m/mp-arm-up.jpg" srcset="m/sm/mp-arm-up.jpg 600w, m/mp-arm-up.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Marwan Pablo with his arm raised to the blue lights, mic in hand" loading="lazy"><span class="lbl">Hands up</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-blue-profile.jpg" data-cap="Marwan Pablo — in blue"><img src="m/mp-blue-profile.jpg" srcset="m/sm/mp-blue-profile.jpg 600w, m/mp-blue-profile.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Marwan Pablo in profile in silver sunglasses, mic up, under blue light" loading="lazy"><span class="lbl">In blue</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/mp-blue-profile.jpg" data-cap="Marwan Pablo — in blue"><img src="m/mp-blue-profile.jpg" srcset="m/sm/mp-blue-profile.jpg 600w, m/mp-blue-profile.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Marwan Pablo in profile in silver sunglasses, mic up, under blue light" loading="lazy"><span class="lbl">In blue</span><span class="moretag" data-href="work/marwan-pablo/" role="link" tabindex="0" aria-label="See 11 more in the project"><b>+11</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="14">
       <div class="phead">
         <span class="mono">Brand activation · Festival</span>
         <h3>POWER HORSE</h3>
         <p><strong class="who">The energy drink brand, hosting its own GROUNDWORK stage at Sole DXB.</strong>Three days on Power Horse's GROUNDWORK stage at Sole DXB 2026: the DJs, the crowd, the fits and a recap film for every day.</p>
-        <a class="plink mono" href="work/power-horse/">See the project →</a>
+        <a class="plink mono" href="work/power-horse/"><span class="pdot"></span>See the project <b class="pmore">+14</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/ph-day1.mp4" data-cap="Power Horse — day 1 recap"><video src="m/ph-day1-prev.mp4" data-full="m/ph-day1.mp4" poster="m/ph-day1.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span></button>
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/ph-day2.mp4" data-cap="Power Horse — day 2 recap"><video src="m/ph-day2-prev.mp4" data-full="m/ph-day2.mp4" poster="m/ph-day2.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span></button>
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/ph-day3.mp4" data-cap="Power Horse — day 3 recap"><video src="m/ph-day3-prev.mp4" data-full="m/ph-day3.mp4" poster="m/ph-day3.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span></button>
-          <button class="cell p" style="--ar:0.800" data-type="photo" data-src="m/ph-can.jpg" data-cap="Power Horse — the can"><img src="m/ph-can.jpg" srcset="m/sm/ph-can.jpg 600w, m/ph-can.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Festival-goer in a bright patterned top drinking a can of Power Horse" loading="lazy"><span class="lbl">The can</span></button>
+          <button class="cell p" style="--ar:0.800" data-type="photo" data-src="m/ph-can.jpg" data-cap="Power Horse — the can"><img src="m/ph-can.jpg" srcset="m/sm/ph-can.jpg 600w, m/ph-can.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Festival-goer in a bright patterned top drinking a can of Power Horse" loading="lazy"><span class="lbl">The can</span><span class="moretag" data-href="work/power-horse/" role="link" tabindex="0" aria-label="See 14 more in the project"><b>+14</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="13">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>SHEHAB</h3>
         <p><strong class="who">Egyptian rapper and one of the big names of the Arab rap scene.</strong>Shehab live: the camo cap and washed denim, under red screens, green haze and beams of white light.</p>
-        <a class="plink mono" href="work/shehab/">See the project →</a>
+        <a class="plink mono" href="work/shehab/"><span class="pdot"></span>See the project <b class="pmore">+13</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-red-screen.jpg" data-cap="Shehab — red screen"><img src="m/sh-red-screen.jpg" srcset="m/sm/sh-red-screen.jpg 600w, m/sh-red-screen.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Shehab rapping in a camo cap and denim in front of a glowing red screen" loading="lazy"><span class="lbl">Red screen</span></button>
           <button class="cell l" style="--ar:1.501" data-type="photo" data-src="m/sh-look-out.jpg" data-cap="Shehab — the beam"><img src="m/sh-look-out.jpg" srcset="m/sm/sh-look-out.jpg 600w, m/sh-look-out.jpg 1600w" sizes="(max-width:600px) 92vw, 48vw" alt="Shehab looking out over the crowd as a beam of light cuts across the stage" loading="lazy"><span class="lbl">The beam</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-red-hands.jpg" data-cap="Shehab — red hands"><img src="m/sh-red-hands.jpg" srcset="m/sm/sh-red-hands.jpg 600w, m/sh-red-hands.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab rapping in front of a screen of red glass hands" loading="lazy"><span class="lbl">Red hands</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sh-red-hands.jpg" data-cap="Shehab — red hands"><img src="m/sh-red-hands.jpg" srcset="m/sm/sh-red-hands.jpg 600w, m/sh-red-hands.jpg 1066w" sizes="(max-width:600px) 45vw, 23vw" alt="Shehab rapping in front of a screen of red glass hands" loading="lazy"><span class="lbl">Red hands</span><span class="moretag" data-href="work/shehab/" role="link" tabindex="0" aria-label="See 13 more in the project"><b>+13</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="12">
       <div class="phead">
         <span class="mono">Automotive · Festival</span>
         <h3>ICONS OF PORSCHE</h3>
         <p><strong class="who">The German sports car maker's own festival in Dubai, bringing together its icons, concepts and car culture.</strong>The sixth Icons of Porsche festival in Dubai: the 917 in Martini colours, the Mission S concept, classic 356s and 924s, the race cars and the details up close.</p>
-        <a class="plink mono" href="work/icons-of-porsche/">See the project →</a>
+        <a class="plink mono" href="work/icons-of-porsche/"><span class="pdot"></span>See the project <b class="pmore">+12</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-mission-s-front.jpg" data-cap="Icons of Porsche — Mission S concept"><img src="m/iop-mission-s-front.jpg" srcset="m/sm/iop-mission-s-front.jpg 600w, m/iop-mission-s-front.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Porsche Mission S concept on its turntable, the Icons of Porsche screens behind" loading="lazy"><span class="lbl">Mission S</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/iop-917-martini.jpg" data-cap="Icons of Porsche — the 917 in Martini colours"><img src="m/iop-917-martini.jpg" srcset="m/sm/iop-917-martini.jpg 600w, m/iop-917-martini.jpg 1066w" sizes="(max-width:600px) 45vw, 20vw" alt="Porsche 917 in Martini Racing livery, number 22, lit by the low sun" loading="lazy"><span class="lbl">917</span></button>
-          <button class="cell l" style="--ar:1.501" data-type="photo" data-src="m/iop-911-livery.jpg" data-cap="Icons of Porsche — the 911 race car"><img src="m/iop-911-livery.jpg" srcset="m/sm/iop-911-livery.jpg 600w, m/iop-911-livery.jpg 1600w" sizes="(max-width:600px) 92vw, 30vw" alt="Porsche 911 race car in red, white and grey livery beside the Icons of Porsche tower at sunset" loading="lazy"><span class="lbl">Race 911</span></button>
+          <button class="cell l" style="--ar:1.501" data-type="photo" data-src="m/iop-911-livery.jpg" data-cap="Icons of Porsche — the 911 race car"><img src="m/iop-911-livery.jpg" srcset="m/sm/iop-911-livery.jpg 600w, m/iop-911-livery.jpg 1600w" sizes="(max-width:600px) 92vw, 30vw" alt="Porsche 911 race car in red, white and grey livery beside the Icons of Porsche tower at sunset" loading="lazy"><span class="lbl">Race 911</span><span class="moretag" data-href="work/icons-of-porsche/" role="link" tabindex="0" aria-label="See 12 more in the project"><b>+12</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">1 Billion Followers Summit · Interview</span>
         <h3>SIMON SQUIBB</h3>
         <p><strong class="who">British entrepreneur and founder of HelpBank, known for stopping strangers on the street to ask about their dreams.</strong>"100 Dreams", a vertical interview film with Simon Squibb at the 1 Billion Followers Summit. Filmed, lit and edited for social.</p>
-        <a class="plink mono" href="work/simon-squibb/">See the project →</a>
+        <a class="plink mono" href="work/simon-squibb/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -543,29 +557,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>LEGE-CY</h3>
         <p><strong class="who">Rapper, songwriter and producer from Egypt.</strong>LEGE-CY live on stage: the blue bomber under yellow beams and neon tubes, up close at the mic and in black and white.</p>
-        <a class="plink mono" href="work/legecy/">See the project →</a>
+        <a class="plink mono" href="work/legecy/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-01.jpg" data-cap="LEGE-CY — under the lights"><img src="m/legecy-01.jpg" srcset="m/sm/legecy-01.jpg 600w, m/legecy-01.jpg 1200w" sizes="(max-width:600px) 45vw, 22vw" alt="LEGE-CY in profile in a blue satin bomber, rapping under yellow beams" loading="lazy"><span class="lbl">Under the lights</span></button>
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-02.jpg" data-cap="LEGE-CY — close-up"><img src="m/legecy-02.jpg" srcset="m/sm/legecy-02.jpg 600w, m/legecy-02.jpg 1200w" sizes="(max-width:600px) 45vw, 22vw" alt="LEGE-CY close up at the mic stand in a blue bomber" loading="lazy"><span class="lbl">Close-up</span></button>
           <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-07.jpg" data-cap="LEGE-CY — the set"><img src="m/legecy-07.jpg" srcset="m/sm/legecy-07.jpg 600w, m/legecy-07.jpg 1200w" sizes="(max-width:600px) 45vw, 22vw" alt="LEGE-CY seated on a stage monitor between neon light tubes" loading="lazy"><span class="lbl">The set</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-04.jpg" data-cap="LEGE-CY — black &amp; white"><img src="m/legecy-04.jpg" srcset="m/sm/legecy-04.jpg 600w, m/legecy-04.jpg 1200w" sizes="(max-width:600px) 92vw, 22vw" alt="LEGE-CY kneeling on a stage monitor with eyes closed, black and white" loading="lazy"><span class="lbl">Black &amp; white</span></button>
+          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/legecy-04.jpg" data-cap="LEGE-CY — black &amp; white"><img src="m/legecy-04.jpg" srcset="m/sm/legecy-04.jpg 600w, m/legecy-04.jpg 1200w" sizes="(max-width:600px) 92vw, 22vw" alt="LEGE-CY kneeling on a stage monitor with eyes closed, black and white" loading="lazy"><span class="lbl">Black &amp; white</span><span class="moretag" data-href="work/legecy/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>ZAID KHALED</h3>
         <p><strong class="who">Jordanian alt-pop singer-songwriter from Amman.</strong>Zaid Khaled live with his band: the braided military jacket and the black Dean guitar, under neon pink, deep blue and in black and white.</p>
-        <a class="plink mono" href="work/zaid-khaled/">See the project →</a>
+        <a class="plink mono" href="work/zaid-khaled/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -577,93 +591,93 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="10">
       <div class="phead">
         <span class="mono">Automotive · Showroom</span>
         <h3>FERRARI</h3>
         <p><strong class="who">The Italian sports car maker from Maranello and Formula 1's most storied team.</strong>Inside the Ferrari showroom: the F1 car, a classic racer, the new models and the details up close. A short film and stills.</p>
-        <a class="plink mono" href="work/ferrari/">See the project →</a>
+        <a class="plink mono" href="work/ferrari/"><span class="pdot"></span>See the project <b class="pmore">+10</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/ferrari-film.mp4" data-cap="Ferrari — showroom film"><video src="m/ferrari-film-prev.mp4" data-full="m/ferrari-film.mp4" poster="m/ferrari-film.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Showroom film</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-red-front.jpg" data-cap="Ferrari — showroom"><img src="m/ferrari-red-front.jpg" srcset="m/sm/ferrari-red-front.jpg 600w, m/ferrari-red-front.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Red Ferrari 296 in front of the Ferrari wall in the showroom" loading="lazy"><span class="lbl">Showroom</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-classic-front.jpg" data-cap="Ferrari — classic racer"><img src="m/ferrari-classic-front.jpg" srcset="m/sm/ferrari-classic-front.jpg 600w, m/ferrari-classic-front.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="White classic Ferrari racer with blue stripes and the number 75" loading="lazy"><span class="lbl">Classic</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-f1-car.jpg" data-cap="Ferrari — Formula 1 car"><img src="m/ferrari-f1-car.jpg" srcset="m/sm/ferrari-f1-car.jpg 600w, m/ferrari-f1-car.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Ferrari Formula 1 car behind red ropes in the showroom" loading="lazy"><span class="lbl">F1</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/ferrari-f1-car.jpg" data-cap="Ferrari — Formula 1 car"><img src="m/ferrari-f1-car.jpg" srcset="m/sm/ferrari-f1-car.jpg 600w, m/ferrari-f1-car.jpg 1066w" sizes="(max-width:600px) 45vw, 22vw" alt="Ferrari Formula 1 car behind red ropes in the showroom" loading="lazy"><span class="lbl">F1</span><span class="moretag" data-href="work/ferrari/" role="link" tabindex="0" aria-label="See 10 more in the project"><b>+10</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">Campaign · Ghana</span>
         <h3>MRBEAST</h3>
         <p><strong class="who">The world's most-subscribed YouTuber, known for giant giveaways and philanthropy.</strong>The 1 Billion Acts of Kindness campaign in Ghana, building a village with 1BFS, MBRGI and the Varkey Foundation. Three campaign films, plus the edit, BTS film and stills.</p>
-        <a class="plink mono" href="work/mrbeast-ghana/">See the project →</a>
+        <a class="plink mono" href="work/mrbeast-ghana/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid p" style="--ar:0.75" data-type="vid" data-src="m/kindness-full.mp4" data-cap="MrBeast — campaign edit"><video src="m/kindness-full-prev.mp4" data-full="m/kindness-full.mp4" poster="m/kindness-edit.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Campaign edit</span></button>
           <button class="cell vid l" style="--ar:1.499" data-type="vid" data-src="m/ghana-omar.mp4" data-cap="Ghana campaign film — Omar Farooq"><video src="m/ghana-omar-prev.mp4" data-full="m/ghana-omar.mp4" poster="m/ghana-omar.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Campaign film · Omar Farooq</span></button>
-          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/ghana-mural.jpg" data-cap="Ghana — on location"><img src="m/ghana-mural.jpg" srcset="m/sm/ghana-mural.jpg 600w, m/ghana-mural.jpg 1200w" sizes="(max-width:600px) 45vw, 23vw" alt="Crowd in front of a colourful mural in Ghana" loading="lazy" style="object-position:50% 40%"><span class="lbl">On location</span></button>
+          <button class="cell p" style="--ar:0.75" data-type="photo" data-src="m/ghana-mural.jpg" data-cap="Ghana — on location"><img src="m/ghana-mural.jpg" srcset="m/sm/ghana-mural.jpg 600w, m/ghana-mural.jpg 1200w" sizes="(max-width:600px) 45vw, 23vw" alt="Crowd in front of a colourful mural in Ghana" loading="lazy" style="object-position:50% 40%"><span class="lbl">On location</span><span class="moretag" data-href="work/mrbeast-ghana/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="1">
       <div class="phead">
         <span class="mono">Football · Gulf United</span>
         <h3>ANDRÉS INIESTA</h3>
         <p><strong class="who">Barcelona and Spain legend who scored the winning goal in the 2010 World Cup final.</strong>An interview film, behind-the-scenes reels and pitch-side stills for Gulf United.</p>
-        <a class="plink mono" href="work/andres-iniesta/">See the project →</a>
+        <a class="plink mono" href="work/andres-iniesta/"><span class="pdot"></span>See the project <b class="pmore">+1</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid l" style="--ar:1.778" data-type="vid" data-src="m/iniesta-film.mp4" data-cap="Andrés Iniesta × Gulf United — film"><video src="m/iniesta-film-prev.mp4" data-full="m/iniesta-film.mp4" poster="m/iniesta-film.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Interview film</span></button>
-          <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/iniesta-bts.mp4" data-cap="On the pitch — BTS"><video src="m/iniesta-bts-prev.mp4" data-full="m/iniesta-bts.mp4" poster="m/iniesta-bts.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">BTS reel</span></button>
+          <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/iniesta-bts.mp4" data-cap="On the pitch — BTS"><video src="m/iniesta-bts-prev.mp4" data-full="m/iniesta-bts.mp4" poster="m/iniesta-bts.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">BTS reel</span><span class="moretag" data-href="work/andres-iniesta/" role="link" tabindex="0" aria-label="See 1 more in the project"><b>+1</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">Launch event · adidas</span>
         <h3>ADIDAS × DÈ FAVELA</h3>
         <p><strong class="who">The German sportswear giant meets Dè Favela, Dubai's grassroots football and music community.</strong>The adidas Predator launch with Dè Favela: football shirts, DJs and a packed room with the new boots in every hand. Event film and portraits from the night.</p>
-        <a class="plink mono" href="work/adidas-de-favela/">See the project →</a>
+        <a class="plink mono" href="work/adidas-de-favela/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-03.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-03.jpg" srcset="m/sm/favela-03.jpg 600w, m/favela-03.jpg 1067w" sizes="(max-width:600px) 92vw, 31vw" alt="Guest in a denim jacket holding a red Predator boot to her cheek" loading="lazy"><span class="lbl">Predator launch</span></button>
           <button class="cell vid p" style="--ar:0.5625" data-type="vid" data-src="m/favela-full.mp4" data-cap="adidas × Dè Favela — Predator launch (event film)"><video src="m/favela-full-prev.mp4" data-full="m/favela-full.mp4" poster="m/favela-loop.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Event film</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-01.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-01.jpg" srcset="m/sm/favela-01.jpg 600w, m/favela-01.jpg 1067w" sizes="(max-width:600px) 45vw, 24vw" alt="Guest in an AC Milan shirt with a camera, laughing and holding up two red Predator boots" loading="lazy"><span class="lbl">Predator launch</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-06.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-06.jpg" srcset="m/sm/favela-06.jpg 600w, m/favela-06.jpg 1067w" sizes="(max-width:600px) 45vw, 24vw" alt="Guest in sunglasses holding two Predator boots either side of his head" loading="lazy"><span class="lbl">Predator launch</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/favela-06.jpg" data-cap="adidas × Dè Favela — Predator launch"><img src="m/favela-06.jpg" srcset="m/sm/favela-06.jpg 600w, m/favela-06.jpg 1067w" sizes="(max-width:600px) 45vw, 24vw" alt="Guest in sunglasses holding two Predator boots either side of his head" loading="lazy"><span class="lbl">Predator launch</span><span class="moretag" data-href="work/adidas-de-favela/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="2">
       <div class="phead">
         <span class="mono">Collab · After Dark</span>
         <h3>PORSCHE</h3>
         <p><strong class="who">The German sports car maker from Stuttgart, home of the 911.</strong>A night shoot in collaboration with Porsche: a fashion film and stills, shot on location after dark with the grain and attitude intact.</p>
-        <a class="plink mono" href="work/porsche-after-dark/">See the project →</a>
+        <a class="plink mono" href="work/porsche-after-dark/"><span class="pdot"></span>See the project <b class="pmore">+2</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid l" style="--ar:1.776" data-type="vid" data-src="m/night-shoot-full.mp4" data-cap="Porsche — After Dark film"><video src="m/night-shoot-full-prev.mp4" data-full="m/night-shoot-full.mp4" poster="m/night-shoot.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">After Dark film</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-woman.jpg" data-cap="Porsche — night"><img src="m/porsche-woman.jpg" srcset="m/sm/porsche-woman.jpg 600w, m/porsche-woman.jpg 1066w" sizes="(max-width:600px) 45vw, 29vw" alt="Woman leaning on a Porsche at night" loading="lazy"><span class="lbl">Night</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-trio.jpg" data-cap="Porsche — inside"><img src="m/porsche-trio.jpg" srcset="m/sm/porsche-trio.jpg 600w, m/porsche-trio.jpg 1066w" sizes="(max-width:600px) 45vw, 46vw" alt="Three women in fur coats in the back of a yellow Porsche, one lowering her sunglasses" loading="lazy"><span class="lbl">Inside</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/porsche-trio.jpg" data-cap="Porsche — inside"><img src="m/porsche-trio.jpg" srcset="m/sm/porsche-trio.jpg 600w, m/porsche-trio.jpg 1066w" sizes="(max-width:600px) 45vw, 46vw" alt="Three women in fur coats in the back of a yellow Porsche, one lowering her sunglasses" loading="lazy"><span class="lbl">Inside</span><span class="moretag" data-href="work/porsche-after-dark/" role="link" tabindex="0" aria-label="See 2 more in the project"><b>+2</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Sport · adidas</span>
         <h3>DUBAI BASKETBALL × ADIDAS</h3>
         <p><strong class="who">Dubai's professional basketball club, competing against Europe's top sides and kitted out by adidas.</strong>Courtside for Dubai Basketball in their adidas kit against Crvena Zvezda at Coca-Cola Arena: the drives, the dunks and the moments between plays.</p>
-        <a class="plink mono" href="work/dubai-basketball-adidas/">See the project →</a>
+        <a class="plink mono" href="work/dubai-basketball-adidas/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -676,12 +690,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Sneakers · Campaign</span>
         <h3>NEW BALANCE</h3>
         <p><strong class="who">The Boston-born sportswear and sneaker brand, founded in 1906.</strong>The New Balance 1906 in black and magenta, shot at night in old-town alleys: wooden doors, clay walls, lace socks and silver rings.</p>
-        <a class="plink mono" href="work/new-balance-1906/">See the project →</a>
+        <a class="plink mono" href="work/new-balance-1906/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -692,12 +706,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Live · Concert</span>
         <h3>QUAVO</h3>
         <p><strong class="who">Atlanta rapper and one third of the hip-hop trio Migos.</strong>Quavo live in Dubai: on stage under the lights, in the smoke and in black and white, shot from the front of the crowd.</p>
-        <a class="plink mono" href="work/quavo-live-dubai/">See the project →</a>
+        <a class="plink mono" href="work/quavo-live-dubai/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -708,79 +722,79 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="7">
       <div class="phead">
         <span class="mono">Festival · Culture</span>
         <h3>SOLE DXB</h3>
         <p><strong class="who">Dubai's homegrown street-culture festival.</strong>Sole DXB, the region's festival of sneakers, music and street culture: Kaytranada on the main stage, the DJs and the best-dressed crowd in Dubai, filmed and shot through the night.</p>
-        <a class="plink mono" href="work/sole-dxb/">See the project →</a>
+        <a class="plink mono" href="work/sole-dxb/"><span class="pdot"></span>See the project <b class="pmore">+7</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid p" style="--ar:0.5625" data-type="vid" data-src="m/kaytranada-full.mp4" data-cap="Sole DXB — Kaytranada live"><video src="m/kaytranada-full-prev.mp4" data-full="m/kaytranada-full.mp4" poster="m/kaytranada-loop.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Kaytranada live</span></button>
           <button class="cell p" style="--ar:0.8" data-type="photo" data-src="m/sole-stage.jpg" data-cap="Sole DXB — main stage"><img src="m/sole-stage.jpg" srcset="m/sm/sole-stage.jpg 600w, m/sole-stage.jpg 1400w" sizes="(max-width:600px) 45vw, 27vw" alt="Sole DXB stage with light panels" loading="lazy"><span class="lbl">Main stage</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-08.jpg" data-cap="Sole DXB — the crowd"><img src="m/sole-08.jpg" srcset="m/sm/sole-08.jpg 600w, m/sole-08.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Man in a white vest grinning and pointing at his eye in the red-lit crowd" loading="lazy"><span class="lbl">The crowd</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-05.jpg" data-cap="Sole DXB — style"><img src="m/sole-05.jpg" srcset="m/sm/sole-05.jpg 600w, m/sole-05.jpg 1067w" sizes="(max-width:600px) 45vw, 22vw" alt="Woman in a blue crochet face mask and leather jacket beside a man in olive with the Dubai skyline behind" loading="lazy"><span class="lbl">Style</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/sole-05.jpg" data-cap="Sole DXB — style"><img src="m/sole-05.jpg" srcset="m/sm/sole-05.jpg 600w, m/sole-05.jpg 1067w" sizes="(max-width:600px) 45vw, 22vw" alt="Woman in a blue crochet face mask and leather jacket beside a man in olive with the Dubai skyline behind" loading="lazy"><span class="lbl">Style</span><span class="moretag" data-href="work/sole-dxb/" role="link" tabindex="0" aria-label="See 7 more in the project"><b>+7</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="6">
       <div class="phead">
         <span class="mono">Fashion · Lookbook &amp; Dubai Fashion Week</span>
         <h3>BORN IN EXILE</h3>
         <p><strong class="who">Ready-to-wear label by Libyan designer Ibrahim Shebani, inspired by Libyan heritage.</strong>A studio lookbook for Born in Exile, then backstage with the brand at Dubai Fashion Week: the looks, the models and the last touches before the show.</p>
-        <a class="plink mono" href="work/born-in-exile/">See the project →</a>
+        <a class="plink mono" href="work/born-in-exile/"><span class="pdot"></span>See the project <b class="pmore">+6</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bie-coat.jpg" data-cap="Born in Exile — lookbook"><img src="m/bie-coat.jpg" srcset="m/sm/bie-coat.jpg 600w, m/bie-coat.jpg 1067w" sizes="(max-width:600px) 45vw, 18vw" alt="Model in a long black leather coat between two standing panels" loading="lazy"><span class="lbl">Lookbook</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-hood.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-hood.jpg" srcset="m/sm/dfw-hood.jpg 600w, m/dfw-hood.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a red Born in Exile scarf worn as a hood" loading="lazy"><span class="lbl">DFW backstage</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-sequin.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-sequin.jpg" srcset="m/sm/dfw-sequin.jpg 600w, m/dfw-sequin.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a bronze sequin top having final touches backstage" loading="lazy"><span class="lbl">DFW backstage</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-white.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-white.jpg" srcset="m/sm/dfw-white.jpg 600w, m/dfw-white.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a draped white dress looking over her shoulder" loading="lazy"><span class="lbl">DFW backstage</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dfw-white.jpg" data-cap="Born in Exile — Dubai Fashion Week"><img src="m/dfw-white.jpg" srcset="m/sm/dfw-white.jpg 600w, m/dfw-white.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Model in a draped white dress looking over her shoulder" loading="lazy"><span class="lbl">DFW backstage</span><span class="moretag" data-href="work/born-in-exile/" role="link" tabindex="0" aria-label="See 6 more in the project"><b>+6</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">Food · Brand event</span>
         <h3>TABASCO × CHEF HALAWA</h3>
         <p><strong class="who">The Louisiana hot sauce, made since 1868, with Dubai's Palestinian supper-club chef Ahmad Halawa.</strong>The Tabasco Drip Society night with Chef Halawa: giant bottles, neon, the full sauce range and the chef serving straight from the kitchen to the table. Event film and stills from the night.</p>
-        <a class="plink mono" href="work/tabasco-chef-halawa/">See the project →</a>
+        <a class="plink mono" href="work/tabasco-chef-halawa/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-hug.jpg" data-cap="Tabasco × Chef Halawa — guests"><img src="m/tabasco-hug.jpg" srcset="m/sm/tabasco-hug.jpg 600w, m/tabasco-hug.jpg 1067w" sizes="(max-width:600px) 45vw, 29vw" alt="Guest in crushed velvet hugging a giant Tabasco bottle next to a neon sign" loading="lazy"><span class="lbl">Guests</span></button>
           <button class="cell vid p" style="--ar:0.8" data-type="vid" data-src="m/tabasco-full.mp4" data-cap="Tabasco × Chef Halawa — event film"><video src="m/tabasco-full-prev.mp4" data-full="m/tabasco-full.mp4" poster="m/tabasco-loop.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Event film</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-drip.jpg" data-cap="Tabasco × Chef Halawa — drip society"><img src="m/tabasco-drip.jpg" srcset="m/sm/tabasco-drip.jpg 600w, m/tabasco-drip.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Chef Halawa smiling behind two loaded platters under the red Drip Society neon" loading="lazy"><span class="lbl">Drip Society</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/tabasco-drip.jpg" data-cap="Tabasco × Chef Halawa — drip society"><img src="m/tabasco-drip.jpg" srcset="m/sm/tabasco-drip.jpg 600w, m/tabasco-drip.jpg 1067w" sizes="(max-width:600px) 45vw, 31vw" alt="Chef Halawa smiling behind two loaded platters under the red Drip Society neon" loading="lazy"><span class="lbl">Drip Society</span><span class="moretag" data-href="work/tabasco-chef-halawa/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="4">
       <div class="phead">
         <span class="mono">Fashion · Backstage</span>
         <h3>EMERGENCY ROOM</h3>
         <p><strong class="who">Beirut label by Eric Mathieu Ritter, making one-of-a-kind pieces from upcycled and vintage fabrics.</strong>Backstage with Emergency Room: embroidered vintage textiles, lace, Timberlands and red lips, from the last fittings to the designer's final bow.</p>
-        <a class="plink mono" href="work/emergency-room/">See the project →</a>
+        <a class="plink mono" href="work/emergency-room/"><span class="pdot"></span>See the project <b class="pmore">+4</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-01.jpg" data-cap="Emergency Room — look"><img src="m/er-01.jpg" srcset="m/sm/er-01.jpg 600w, m/er-01.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in an embroidered patchwork shirt and blue sunglasses" loading="lazy"><span class="lbl">Look</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-06.jpg" data-cap="Emergency Room — backstage"><img src="m/er-06.jpg" srcset="m/sm/er-06.jpg 600w, m/er-06.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Blonde model in a lace fringe dress during hair and styling" loading="lazy"><span class="lbl">Backstage</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-04.jpg" data-cap="Emergency Room — look"><img src="m/er-04.jpg" srcset="m/sm/er-04.jpg 600w, m/er-04.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in an embroidered dress with a silk headscarf" loading="lazy"><span class="lbl">Look</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-11.jpg" data-cap="Emergency Room — backstage"><img src="m/er-11.jpg" srcset="m/sm/er-11.jpg 600w, m/er-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a tasselled patchwork jacket beside the line-up board" loading="lazy"><span class="lbl">Backstage</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/er-11.jpg" data-cap="Emergency Room — backstage"><img src="m/er-11.jpg" srcset="m/sm/er-11.jpg 600w, m/er-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a tasselled patchwork jacket beside the line-up board" loading="lazy"><span class="lbl">Backstage</span><span class="moretag" data-href="work/emergency-room/" role="link" tabindex="0" aria-label="See 4 more in the project"><b>+4</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Local brand · Campaign</span>
         <h3>UTOPIA</h3>
         <p>A campaign for the local label Utopia: a vintage green Rolls-Royce, Persian rugs, a carrom board and an oud, styled with the brand's jerseys, embroidered shirts and caps.</p>
-        <a class="plink mono" href="work/utopia/">See the project →</a>
+        <a class="plink mono" href="work/utopia/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -791,45 +805,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="2">
       <div class="phead">
         <span class="mono">Music · Clubs</span>
         <h3>NIGHTLIFE</h3>
         <p>Club nights, DJ sets and packed rooms, from Bodega and beyond, filmed from inside the energy with the neon and the grain left in.</p>
-        <a class="plink mono" href="work/nightlife/">See the project →</a>
+        <a class="plink mono" href="work/nightlife/"><span class="pdot"></span>See the project <b class="pmore">+2</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell vid p" style="--ar:0.5625" data-type="vid" data-src="m/nightlife-full.mp4" data-cap="Nightlife — club film"><video src="m/nightlife-full-prev.mp4" data-full="m/nightlife-full.mp4" poster="m/nightlife.jpg" muted loop playsinline preload="none"></video><span class="snd" role="button" tabindex="0" aria-pressed="false">♪ Tap for sound</span><span class="lbl">Club film</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/dj-hi.jpg" data-cap="DJ set"><img src="m/dj-hi.jpg" srcset="m/sm/dj-hi.jpg 600w, m/dj-hi.jpg 1067w" sizes="(max-width:600px) 45vw, 32vw" alt="DJ in a keffiyeh under red light and a neon skull" loading="lazy"><span class="lbl">DJ set</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bodega-dj.jpg" data-cap="Bodega — DJ set"><img src="m/bodega-dj.jpg" srcset="m/sm/bodega-dj.jpg 600w, m/bodega-dj.jpg 1067w" sizes="(max-width:600px) 45vw, 32vw" alt="DJ in a white corset with headphones, blowing a kiss under the Bodega neon sign" loading="lazy"><span class="lbl">DJ set</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/bodega-dj.jpg" data-cap="Bodega — DJ set"><img src="m/bodega-dj.jpg" srcset="m/sm/bodega-dj.jpg 600w, m/bodega-dj.jpg 1067w" sizes="(max-width:600px) 45vw, 32vw" alt="DJ in a white corset with headphones, blowing a kiss under the Bodega neon sign" loading="lazy"><span class="lbl">DJ set</span><span class="moretag" data-href="work/nightlife/" role="link" tabindex="0" aria-label="See 2 more in the project"><b>+2</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">Fashion · Editorial</span>
         <h3>STUDIO SHOOT</h3>
         <p>An editorial studio day: white sheets, heels and gold, a blue G-Class door and lace in the dressing room. Shot on flash with the grain left in.</p>
-        <a class="plink mono" href="work/studio-shoot/">See the project →</a>
+        <a class="plink mono" href="work/studio-shoot/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-01.jpg" data-cap="Studio shoot"><img src="m/studio-01.jpg" srcset="m/sm/studio-01.jpg 600w, m/studio-01.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in a sequin dress kneeling in the open door of a blue car" loading="lazy"><span class="lbl">Studio shoot</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-09.jpg" data-cap="Studio shoot"><img src="m/studio-09.jpg" srcset="m/sm/studio-09.jpg 600w, m/studio-09.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model lying among white pillows holding red heels" loading="lazy"><span class="lbl">Studio shoot</span></button>
           <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-07.jpg" data-cap="Studio shoot"><img src="m/studio-07.jpg" srcset="m/sm/studio-07.jpg 600w, m/studio-07.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in black lace and sunglasses with arms crossed" loading="lazy"><span class="lbl">Studio shoot</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-11.jpg" data-cap="Studio shoot"><img src="m/studio-11.jpg" srcset="m/sm/studio-11.jpg 600w, m/studio-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in sunglasses and a gold chain sitting in white bedding" loading="lazy"><span class="lbl">Studio shoot</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/studio-11.jpg" data-cap="Studio shoot"><img src="m/studio-11.jpg" srcset="m/sm/studio-11.jpg 600w, m/studio-11.jpg 1067w" sizes="(max-width:600px) 45vw, 23vw" alt="Model in sunglasses and a gold chain sitting in white bedding" loading="lazy"><span class="lbl">Studio shoot</span><span class="moretag" data-href="work/studio-shoot/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="0">
       <div class="phead">
         <span class="mono">Streetwear · Studio</span>
         <h3>STUDIO PORTRAITS</h3>
         <p>Low-key streetwear portraits: one light, a dark backdrop and the shadows doing the work.</p>
-        <a class="plink mono" href="work/studio-portraits/">See the project →</a>
+        <a class="plink mono" href="work/studio-portraits/"><span class="pdot"></span>See the project <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
@@ -842,18 +856,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-more="3">
       <div class="phead">
         <span class="mono">People · Editorial</span>
         <h3>EDITORIAL</h3>
         <p>Styled shoots, portraits and live events. The same raw energy, with more room to breathe.</p>
-        <a class="plink mono" href="work/editorial/">See the project →</a>
+        <a class="plink mono" href="work/editorial/"><span class="pdot"></span>See the project <b class="pmore">+3</b> <i class="parr">→</i></a>
       </div>
       <div class="reel">
         <div class="row">
           <button class="cell p" style="--ar:0.666" data-type="photo" data-src="m/editorial-white.jpg" data-cap="Studio editorial"><img src="m/editorial-white.jpg" alt="Woman lying on white sheets holding heels" loading="lazy"><span class="lbl">Studio</span></button>
           <button class="cell l" style="--ar:1.498" data-type="photo" data-src="m/portrait-palms.jpg" data-cap="Portrait"><img src="m/portrait-palms.jpg" srcset="m/sm/portrait-palms.jpg 600w, m/portrait-palms.jpg 1200w" sizes="(max-width:600px) 92vw, 49vw" alt="Man in sunglasses among palm leaves" loading="lazy"><span class="lbl">Portrait</span></button>
-          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/suit-sneakers.jpg" data-cap="Editorial — suit &amp; sneakers"><img src="m/suit-sneakers.jpg" alt="Man in a suit and hat holding sneakers against red wallpaper" loading="lazy"><span class="lbl">Lookbook</span></button>
+          <button class="cell p" style="--ar:0.667" data-type="photo" data-src="m/suit-sneakers.jpg" data-cap="Editorial — suit &amp; sneakers"><img src="m/suit-sneakers.jpg" alt="Man in a suit and hat holding sneakers against red wallpaper" loading="lazy"><span class="lbl">Lookbook</span><span class="moretag" data-href="work/editorial/" role="link" tabindex="0" aria-label="See 3 more in the project"><b>+3</b><span>See the project</span></span></button>
         </div>
       </div>
     </article>
@@ -1213,5 +1227,6 @@ if(a.classList.contains('snd')){var c=a.closest('.cell');ev('video_sound_on',{vi
 else if(a.classList.contains('cell')){ev(a.getAttribute('data-type')==='vid'?'video_open':'photo_open',{item:a.getAttribute('data-cap')});}
 },true);})();
 </script>
+<script>(function(){function go(e){var t=e.target.closest&&e.target.closest('.moretag');if(!t)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopPropagation();location.href=t.dataset.href;}document.addEventListener('click',go,true);document.addEventListener('keydown',go,true);})();</script>
 </body>
 </html>
